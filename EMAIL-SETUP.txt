@@ -1,0 +1,59 @@
+EMAIL VERIFICATION SETUP (do this on your LAPTOP, not in the Arena preview)
+
+WHY YOU GET NO EMAIL ON THE PREVIEW:
+The Arena preview (port 46501) has no mailbox configured, so it only PRINTS
+the link in its log. A real email is sent only by the server running on your
+laptop with the .env file below.
+
+IMPORTANT ABOUT "#" LINES:
+Lines starting with # are comments/instructions. The server ignores them.
+Real settings are the lines WITHOUT #, like:  SMTP_HOST=smtp.gmail.com
+Wrong:  # SMTP_HOST=smtp.gmail.com     <- ignored completely!
+
+---------------------------------------------------------------
+OPTION 1 (RECOMMENDED): Send from a Gmail mailbox - works immediately
+---------------------------------------------------------------
+1. Gmail: turn ON 2-Step Verification (Google Account > Security),
+   then create an App password: Google Account > Security > App passwords.
+   You get a 16-character password like: abcd efgh ijkl mnop
+2. Open the .env file in the campusverse folder (Notepad or VS Code).
+   Delete everything in it and paste exactly this, filling the 3 lines:
+
+MONGODB_URI=mongodb://127.0.0.1:27017/campusverse
+APP_URL=http://localhost:5173
+TRUST_PROXY=0
+ALLOWED_EMAIL_DOMAIN=abes.ac.in
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=your.project@gmail.com
+SMTP_PASS=abcdefghijklmnop
+SMTP_FROM=CampusVerse <your.project@gmail.com>
+
+   - SMTP_USER = your Gmail address
+   - SMTP_PASS = the 16-character App password (NOT your normal Gmail password)
+   - No quotes around values. No # at the start of these lines.
+3. Save the file. In Notepad: Save As > file name ".env" > Save as type "All Files".
+4. STOP the server (Ctrl+C in its terminal) and start it again: npm start
+5. Open http://localhost:5173 and Sign Up with your COLLEGE mail
+   (vineet.25b15410017@abes.ac.in). The email is SENT from Gmail but
+   ARRIVES in your college Outlook inbox. Check Inbox AND Junk folder.
+6. Click the link within 24 hours. Done - account is created.
+
+---------------------------------------------------------------
+OPTION 2: Send from the college Outlook mailbox itself
+---------------------------------------------------------------
+Same steps, but use these SMTP lines instead:
+
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_USER=vineet.25b15410017@abes.ac.in
+SMTP_PASS=your college mailbox password
+SMTP_FROM=CampusVerse <vineet.25b15410017@abes.ac.in>
+
+This works ONLY if the college Microsoft 365 admin has switched ON
+"Authenticated SMTP" for your mailbox. If mail still does not arrive,
+open the server terminal after Sign Up: a line "Email failed: 535 ..."
+means the college is blocking it - use Option 1 (Gmail) instead.
+
+Never share your .env file or any password with anyone, and never
+upload .env to GitHub (it is already in .gitignore).
